@@ -86,6 +86,10 @@ jobs:
       # sidecar and the desktop shell (Rust, from Cargo.lock + cargo metadata) and the UI bundle
       # (npm packages the UI needs at runtime, from pnpm-lock.yaml). Generated before the long
       # build so a broken SBOM fails fast. Published with the release; see docs/guide/verify-download.md.
+      - name: Install unzip for cargo-cyclonedx
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Install cargo-cyclonedx
         uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
